@@ -1,0 +1,110 @@
+.code-block {
+  margin: 10px 0 14px;
+  overflow: hidden;
+  border: 1px solid #353c49;
+  border-radius: 9px;
+  background: #171a21;
+}
+
+.code-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px 6px 12px;
+  border-bottom: 1px solid #353c49;
+  background: #232832;
+  color: #c4cede;
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.code-heading span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-heading button {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 8px 0;
+  overflow: auto;
+  color: #dce3ee;
+  font: var(--answer-font-size, 13px)/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: normal;
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: #546075 transparent;
+}
+
+.code-block pre:focus-visible {
+  outline: 1px solid #8eb8ff;
+  outline-offset: -2px;
+}
+
+.code-block code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: calc(max(2, var(--line-digits)) * 1ch + 17px) minmax(0, 1fr);
+  min-height: 1lh;
+}
+
+.code-line:hover {
+  background: #212733;
+}
+
+.code-line-number {
+  position: sticky;
+  left: 0;
+  padding-right: 8px;
+  border-right: 1px solid #2c3441;
+  background: #171a21;
+  color: #8a98af;
+  text-align: right;
+  user-select: none;
+}
+
+.code-line-text {
+  padding: 0 12px 0 10px;
+  white-space: pre;
+}
+
+.conversation.code-wrap .code-block code {
+  width: 100%;
+}
+
+.conversation.code-wrap .code-line-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-block .hljs-comment,
+.code-block .hljs-quote { color: #a2bb9e; }
+.code-block .hljs-keyword,
+.code-block .hljs-selector-tag { color: #c8a7f3; }
+.code-block .hljs-string,
+.code-block .hljs-regexp { color: #edb6a2; }
+.code-block .hljs-number,
+.code-block .hljs-literal { color: #c1dba9; }
+.code-block .hljs-title,
+.code-block .hljs-built_in { color: #e9da9d; }
+.code-block .hljs-type,
+.code-block .hljs-title.class_,
+.code-block .hljs-class { color: #88d6c7; }
+.code-block .hljs-attr,
+.code-block .hljs-attribute,
+.code-block .hljs-variable,
+.code-block .hljs-property,
+.code-block .hljs-name { color: #9cc7fc; }
+.code-block .hljs-meta { color: #b4a4d4; }

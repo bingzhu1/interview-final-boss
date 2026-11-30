@@ -1,0 +1,53 @@
+{
+  "name": "screen-code-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal screenshot coding assistant with Codex and API gateway support",
+  "author": "Personal local project",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "harness": "node harness/server.cjs",
+    "m0": "electron . --m0",
+    "build": "tsc --noEmit && vite build",
+    "pack": "npm run build && electron-builder --mac dir --arm64",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.3.3",
+    "electron-builder": "26.18.0",
+    "highlight.js": "11.11.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.1"
+  },
+  "build": {
+    "appId": "dev.bingzhu.screen-code-assistant",
+    "productName": "Screen Code Assistant",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*.cjs",
+      "src/probe.png",
+      "dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "identity": null,
+      "category": "public.app-category.developer-tools",
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "Capture selected programming-question screenshots when requested."
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="gate-token" content="__TOKEN__">
+<title>M0 · Chrome 整屏共享验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1b2639;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1050px;margin:40px auto;padding:0 28px}.eyebrow{color:#526687;font:13px ui-monospace,monospace}h1{font-size:32px;letter-spacing:-.7px}p,li{line-height:1.7}
+.panel{padding:22px;background:white;border:1px solid #dce3ee;border-radius:14px;margin:20px 0}button{padding:12px 18px;border:0;border-radius:8px;background:#234cba;color:white;font-size:15px;cursor:pointer;margin:0 8px 10px 0}button:disabled{opacity:.45;cursor:default}#stop{background:#af3434}#status{font-weight:600;color:#334e79;white-space:pre-wrap}video{width:100%;max-height:420px;background:#142034;border-radius:8px}pre{padding:20px;background:#17243a;color:#d7e6ff;overflow:auto;border-radius:10px}#details{font:12px ui-monospace,monospace;white-space:pre-wrap}.tag{color:#854000;background:#fff0d0;padding:4px 9px;border-radius:5px}
+</style>
+<main>
+<div class="eyebrow">SCREEN CODE ASSISTANT / M0</div>
+<h1>Chrome 整屏共享验收</h1>
+<p><span class="tag">尚未验证</span> 本页只在本机录制浏览器共享流，无音频，不连接模型或外部服务。</p>
+<section class="panel">
+<ol>
+<li>将本页铺满测试显示器，让背景只包含合成内容；启动测试浮窗。</li>
+<li>在浮窗里关闭内容保护，点击下面按钮，并在 Chrome 选择器中选择<strong>整个显示器</strong>。</li>
+<li>确认录制对照能看到粉色 <strong>M0-7281</strong> 浮窗，然后在浮窗点击“开始 23 秒保护测试”。</li>
+<li>回到 Chrome 使浮窗失焦；观察移动、滚动、更新、隐藏和恢复。录制最长 45 秒。</li>
+</ol>
+<button id="start">开始整屏录制</button><button id="stop" disabled>停止并保存证据</button>
+<p id="status" role="status">未开始。保护开关不代表验收通过。</p>
+<div id="details"></div>
+</section>
+<section class="panel"><h2>实际共享流预览</h2><video id="preview" autoplay muted playsinline></video></section>
+<section class="panel"><h2>合成题目背景</h2><p>给定整数数组，返回元素之和。此处只是可辨识的测试背景，不会发给模型。</p>
+<pre>def sum_values(values: list[int]) -&gt; int:
+    """Synthetic fixture; expected sum_values([2, 3, 5]) == 10."""
+    pass</pre>
+<p>判定规则：保护开启、本机可见的浮窗只要出现在共享流中一次，M0 即失败。无法取得完整证据则保持“未验证”。</p>
+</section>
+</main><script src="recorder.js"></script>
+</html>

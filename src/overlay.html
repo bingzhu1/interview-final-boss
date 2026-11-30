@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>M0 · SYNTHETIC OVERLAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171a24;color:#eef1ff;font:14px -apple-system,BlinkMacSystemFont,sans-serif}
+header{background:#fd3b9f;padding:18px;color:#160912;font-weight:800;font-size:21px}
+main{padding:18px}p{line-height:1.6}code,pre{font:14px ui-monospace,monospace}pre{background:#090e18;padding:14px;line-height:1.65;border-left:4px solid #32e7b9}
+button{padding:9px 12px;margin:3px 4px 3px 0;background:#293146;color:inherit;border:1px solid #627395;border-radius:7px;cursor:pointer}
+body{height:100vh;overflow:hidden;display:flex;flex-direction:column}header{flex-shrink:0;font-size:clamp(15px,4.5vw,21px)}main{flex:1;min-height:0;overflow:auto}#code{height:clamp(100px,26vh,280px);overflow:auto}#state{font-size:12px;color:#aebbd5}#counter{color:#32e7b9;font-weight:bold}.note{color:#c4c9d9;font-size:12px}.controls{border-top:1px solid #3d4962;padding-top:10px;margin-top:10px}.controls button{padding:6px 9px;font-size:12px}.controls p{font-size:12px;margin:6px 0}.controls strong{color:#32e7b9}#shortcut-errors{color:#ffb78a}
+</style>
+<header>VISIBLE MARKER · M0-7281</header>
+<main>
+<p>合成测试浮窗 · <span id="counter">0</span><br>本机应可读；共享画面是否可见须实测。</p>
+<div id="code"><pre id="answer"></pre></div>
+<p id="protection">正在读取保护状态…</p>
+<button id="protection-toggle">切换内容保护</button><button id="sequence">开始 23 秒保护测试</button>
+<button id="refresh">更新文字</button><button id="hide">隐藏 ⌘⇧H</button>
+<section class="controls">
+<p>不透明度 <strong id="opacity">100%</strong> · 大小 <strong id="dimensions"></strong></p>
+<button data-window-action="opacity-down">更透明 ⌘⌥↓</button><button data-window-action="opacity-up">更不透明 ⌘⌥↑</button>
+<button data-window-action="size-down">缩小 ⌘⌥←</button><button data-window-action="size-up">放大 ⌘⌥→</button>
+<button data-window-action="width-down">宽 −</button><button data-window-action="width-up">宽 +</button>
+<button data-window-action="height-down">高 −</button><button data-window-action="height-up">高 +</button>
+<button data-window-action="window-reset">重置 ⌘⌥0</button>
+<p class="note">按住 ⇧ 配合 ⌘⌥ 和左右箭头调宽度，上下箭头调高度。不透明度范围 20%–100%。</p>
+<p id="shortcut-errors"></p>
+</section>
+<p id="state"></p>
+<p class="note">先关闭保护录制对照，再启用保护测试。此窗口不接入模型，不读取真实题目。</p>
+</main>
+<script src="overlay.js"></script>
+</html>
